@@ -1,0 +1,12 @@
+Phần 1: Phân tích các vấn đề của Entity
+1. Tại sao Hibernate bắt buộc phải có @Id?
+Hibernate (và JPA) cần một định danh duy nhất để quản lý các đối tượng trong "Persistence Context".
+
+Định danh duy nhất: @Id đóng vai trò là Khóa chính (Primary Key) trong Database. Nếu không có nó, Hibernate không thể xác định được đối tượng đó trong Java ứng với dòng nào trong bảng, dẫn đến việc không thể thực hiện các thao tác UPDATE, DELETE, hoặc tìm kiếm bằng findById().
+
+Cơ chế quản lý: Hibernate dựa vào khóa chính để theo dõi trạng thái của đối tượng (Persistence lifecycle), đảm bảo tính toàn vẹn dữ liệu.
+
+2. Cách cấu hình tên bảng khác với tên Class
+Trong JPA/Hibernate, mặc định tên bảng sẽ lấy theo tên class. Để thay đổi tên bảng theo quy định của dự án (ví dụ: medicines), bạn sử dụng Annotation @Table.
+
+Cú pháp: @Table(name = "tên_bảng") đặt ngay phía trên class.
